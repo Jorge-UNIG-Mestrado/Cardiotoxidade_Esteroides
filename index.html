@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiotoxicidade por Esteroides Anabolizantes · IPEDC</title>
+<style>
+  :root {
+    --navy:   #1A2B3C;
+    --red:    #C0392B;
+    --gold:   #D4AC0D;
+    --blue:   #1A5276;
+    --green:  #1E8449;
+    --purple: #6C3483;
+    --orange: #CA6F1E;
+    --bg:     #F4F6F9;
+    --card:   #FFFFFF;
+    --txt:    #1A1A2E;
+    --muted:  #6B7280;
+    --border: #E2E8F0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--txt); }
+
+  /* ═══════════════ HEADER ═══════════════ */
+  header {
+    background: var(--navy);
+    padding: 18px 32px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-circle {
+    width: 52px; height: 52px; border-radius: 50%;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; color: #fff; letter-spacing: -1px; flex-shrink: 0;
+  }
+  .logo-text h1 { color: #fff; font-size: 17px; font-weight: 800; letter-spacing: 1px; }
+  .logo-text p  { color: #8ab4d4; font-size: 10px; letter-spacing: 1.5px; margin-top: 2px; text-transform: uppercase; }
+  .aula-badge {
+    background: var(--gold); color: var(--navy);
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.5px; white-space: nowrap;
+  }
+
+  /* ═══════════════ HERO ═══════════════ */
+  .hero {
+    background: linear-gradient(135deg, #1A2B3C 0%, #6C3483 55%, #8E44AD 100%);
+    padding: 36px 40px;
+  }
+  .hero-label { color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+  .hero h2 { color: #fff; font-size: clamp(20px, 3vw, 30px); font-weight: 900; line-height: 1.2; margin-bottom: 10px; }
+  .hero p  { color: #c9b3d9; font-size: 14px; margin-bottom: 18px; max-width: 700px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .htag {
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px; padding: 4px 14px; color: #fff; font-size: 11px; font-weight: 600;
+  }
+
+  /* ═══════════════ TAB BAR ═══════════════ */
+  .tab-bar {
+    background: var(--navy); border-bottom: 3px solid var(--red);
+    display: flex; flex-wrap: wrap; padding: 0 24px; overflow-x: auto;
+  }
+  .tab-bar::-webkit-scrollbar { height: 4px; }
+  .tab-bar::-webkit-scrollbar-thumb { background: var(--gold); }
+  .tab-btn {
+    background: none; border: none; color: #8ab4d4;
+    padding: 14px 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; cursor: pointer; white-space: nowrap;
+    border-bottom: 3px solid transparent; margin-bottom: -3px;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ═══════════════ PANELS ═══════════════ */
+  .tab-content { display: none; max-width: 1100px; margin: 0 auto; padding: 32px 24px 60px; }
+  .tab-content.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ═══════════════ CARDS ═══════════════ */
+  .card { background: var(--card); border-radius: 14px; box-shadow: 0 2px 12px rgba(26,43,60,0.08); overflow: hidden; margin-bottom: 20px; }
+  .card-head { padding: 14px 20px; display: flex; align-items: center; gap: 10px; background: var(--navy); }
+  .card-head h3 { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .card-head.red    { background: var(--red); }
+  .card-head.blue   { background: var(--blue); }
+  .card-head.green  { background: var(--green); }
+  .card-head.gold   { background: #7D6608; }
+  .card-head.purple { background: var(--purple); }
+  .card-head.orange { background: var(--orange); }
+  .card-body { padding: 20px; }
+  .card-body p { font-size: 14px; color: var(--txt); line-height: 1.65; margin-bottom: 10px; }
+  .card-body p:last-child { margin-bottom: 0; }
+
+  /* ═══════════════ GRID ═══════════════ */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    header { padding: 14px 16px; }
+    .hero { padding: 24px 20px; }
+    .tab-bar { padding: 0 12px; }
+    .tab-content { padding: 20px 14px 40px; }
+  }
+
+  /* ═══════════════ STAT BOXES ═══════════════ */
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .stat-box { border-radius: 12px; padding: 18px 16px; text-align: center; border: 2px solid; }
+  .stat-box.danger  { background: #FDEDEC; border-color: #E74C3C; }
+  .stat-box.warning { background: #FEF9E7; border-color: #D4AC0D; }
+  .stat-box.info    { background: #EBF5FB; border-color: #1A5276; }
+  .stat-box.success { background: #EAFAF1; border-color: #1E8449; }
+  .stat-box.purple  { background: #F4ECF7; border-color: #6C3483; }
+  .stat-num { font-size: 32px; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .stat-box.danger  .stat-num { color: #C0392B; }
+  .stat-box.warning .stat-num { color: #7D6608; }
+  .stat-box.info    .stat-num { color: #1A5276; }
+  .stat-box.success .stat-num { color: #1E8449; }
+  .stat-box.purple  .stat-num { color: #6C3483; }
+  .stat-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .stat-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* ═══════════════ ALERTS ═══════════════ */
+  .alert { border-left: 5px solid; padding: 14px 18px; border-radius: 0 10px 10px 0; margin: 14px 0; font-size: 13px; font-weight: 600; display: flex; align-items: flex-start; gap: 10px; }
+  .alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .alert.red    { border-color: var(--red); background: #FDEDEC; color: #922B21; }
+  .alert.gold   { border-color: var(--gold); background: #FEF9E7; color: #7D6608; }
+  .alert.blue   { border-color: var(--blue); background: #EBF5FB; color: #1A5276; }
+  .alert.green  { border-color: var(--green); background: #EAFAF1; color: #1E6B3A; }
+  .alert.purple { border-color: var(--purple); background: #F4ECF7; color: #5B2C6F; }
+  .alert-body   { flex: 1; }
+  .alert-body strong { display: block; margin-bottom: 3px; font-size: 13px; }
+  .alert-body span { font-weight: 400; font-size: 12px; }
+
+  /* ═══════════════ LISTS ═══════════════ */
+  .item-list { list-style: none; }
+  .item-list li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 14px; line-height: 1.55; }
+  .item-list li:last-child { border-bottom: none; }
+  .item-dot { width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; color: #fff; flex-shrink: 0; margin-top: 1px; }
+  .dot-red    { background: var(--red); }
+  .dot-blue   { background: var(--blue); }
+  .dot-gold   { background: #7D6608; }
+  .dot-green  { background: var(--green); }
+  .dot-purple { background: var(--purple); }
+  .dot-orange { background: var(--orange); }
+  .dot-navy   { background: var(--navy); }
+
+  /* ═══════════════ FLOW / STEPS ═══════════════ */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step  { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .step:last-child { border-bottom: none; }
+  .step-num { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #fff; flex-shrink: 0; }
+  .step-body h4  { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .step-body p   { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* ═══════════════ TABLE ═══════════════ */
+  .gen-table { width: 100%; border-collapse: collapse; }
+  .gen-table th { background: var(--navy); color: #fff; padding: 11px 14px; font-size: 12px; font-weight: 700; text-align: left; }
+  .gen-table td { padding: 11px 14px; font-size: 13px; border-bottom: 1px solid var(--border); }
+  .gen-table tr:last-child td { border-bottom: none; }
+  .gen-table tr:nth-child(even) td { background: #F8FAFC; }
+  .badge-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .pill-red    { background: #FDEDEC; color: #C0392B; }
+  .pill-green  { background: #EAFAF1; color: #1E8449; }
+  .pill-gold   { background: #FEF9E7; color: #7D6608; }
+  .pill-blue   { background: #EBF5FB; color: #1A5276; }
+
+  /* ═══════════════ PROTOCOL TIMELINE ═══════════════ */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; padding-bottom: 24px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-dot { position: absolute; left: -32px; top: 2px; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; color: #fff; }
+  .tl-item h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .tl-item p  { font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .tl-item ul { list-style: none; }
+  .tl-item ul li { font-size: 13px; color: var(--txt); padding: 3px 0; }
+  .tl-item ul li::before { content: "▸ "; color: var(--red); font-weight: 700; }
+
+  /* ═══════════════ DRUG CARDS ═══════════════ */
+  .drug-card { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,43,60,0.08); }
+  .drug-head { padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  .drug-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  .drug-name { color: #fff; }
+  .drug-name h3 { font-size: 17px; font-weight: 800; }
+  .drug-name p  { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+  .drug-body { background: #fff; padding: 20px; }
+  .drug-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .drug-item:last-child { border-bottom: none; }
+  .drug-label { font-weight: 700; color: var(--navy); min-width: 100px; flex-shrink: 0; font-size: 12px; }
+  .drug-val   { color: var(--txt); line-height: 1.5; }
+
+  /* ═══════════════ QUICK REF ═══════════════ */
+  .qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .qr-box { border-radius: 12px; padding: 18px; border: 1px solid; }
+  .qr-box.r { background: #FDEDEC; border-color: #FBBCB5; }
+  .qr-box.g { background: #EAFAF1; border-color: #A9DFBF; }
+  .qr-box.b { background: #EBF5FB; border-color: #A9CCE3; }
+  .qr-box.a { background: #FEF9E7; border-color: #FAD7A0; }
+  .qr-box.p { background: #F4ECF7; border-color: #C39BD3; }
+  .qr-box h4 { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .qr-box.r h4 { color: #C0392B; }
+  .qr-box.g h4 { color: #1E8449; }
+  .qr-box.b h4 { color: #1A5276; }
+  .qr-box.a h4 { color: #7D6608; }
+  .qr-box.p h4 { color: #6C3483; }
+  .qr-val { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .qr-box.r .qr-val { color: #C0392B; }
+  .qr-box.g .qr-val { color: #1E8449; }
+  .qr-box.b .qr-val { color: #1A5276; }
+  .qr-box.a .qr-val { color: #7D6608; }
+  .qr-box.p .qr-val { color: #6C3483; }
+  .qr-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* ═══════════════ SECTION TITLE ═══════════════ */
+  .sec-title { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; margin-top: 10px; }
+  .sec-num { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; font-weight: 900; flex-shrink: 0; }
+  .sec-title h2 { font-size: 20px; font-weight: 800; color: var(--navy); }
+  .sec-title p  { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ═══════════════ HIGHLIGHT BOX ═══════════════ */
+  .highlight { border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+  .highlight.red    { background: #FDEDEC; border: 1px solid #FBBCB5; }
+  .highlight.gold   { background: #FEF9E7; border: 1px solid #FAD7A0; }
+  .highlight.blue   { background: #EBF5FB; border: 1px solid #A9CCE3; }
+  .highlight.purple { background: #F4ECF7; border: 1px solid #C39BD3; }
+  .highlight.green  { background: #EAFAF1; border: 1px solid #A9DFBF; }
+  .highlight h4 { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .highlight.red    h4 { color: #C0392B; }
+  .highlight.gold   h4 { color: #7D6608; }
+  .highlight.blue   h4 { color: #1A5276; }
+  .highlight.purple h4 { color: #6C3483; }
+  .highlight.green  h4 { color: #1E8449; }
+  .highlight p { font-size: 13px; line-height: 1.6; }
+  .highlight.red    p { color: #922B21; }
+  .highlight.gold   p { color: #7D6608; }
+  .highlight.blue   p { color: #1A5276; }
+  .highlight.purple p { color: #5B2C6F; }
+  .highlight.green  p { color: #1E6B3A; }
+
+  /* ═══════════════ TWO-COLUMN TEXT ═══════════════ */
+  .vs-grid { display: grid; grid-template-columns: 1fr auto 1fr; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,43,60,0.08); }
+  .vs-col { background: var(--card); padding: 20px; }
+  .vs-divider { background: var(--navy); display: flex; align-items: center; justify-content: center; padding: 0 14px; color: #fff; font-weight: 900; font-size: 13px; writing-mode: vertical-rl; letter-spacing: 2px; }
+  .vs-head { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .vs-sub  { font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .vs-item { font-size: 13px; padding: 4px 0; line-height: 1.5; }
+  .vs-item::before { content: "▸ "; font-weight: 700; }
+  .vs-col.left  .vs-item::before { color: var(--red); }
+  .vs-col.right .vs-item::before { color: var(--green); }
+
+  /* ═══════════════ FOOTER ═══════════════ */
+  footer { background: var(--navy); color: #8ab4d4; text-align: center; padding: 20px 24px; font-size: 12px; margin-top: 40px; }
+  footer strong { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="logo-area">
+    <div class="logo-circle">IP</div>
+    <div class="logo-text">
+      <h1>IPEDC</h1>
+      <p>Instituto de Prevenção e Ensino em Doenças Crônicas</p>
+    </div>
+  </div>
+  <div class="aula-badge">🫀 Cardio-Oncologia Hormonal</div>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div class="hero">
+  <div class="hero-label">📋 Análise Clínica · Dr. Jorge Ferreira</div>
+  <h2>Cardiotoxicidade por<br>Esteroides Anabolizantes</h2>
+  <p>Diagnóstico precoce com EcoStrain, manejo com Benazepril + Nebivolol e abordagem empática ao paciente — da disfunção subclínica ao remodelamento reverso.</p>
+  <div class="hero-tags">
+    <span class="htag">⚠️ Epidemia Silenciosa</span>
+    <span class="htag">📊 Strain Global Longitudinal</span>
+    <span class="htag">💊 Benazepril · Nebivolol</span>
+    <span class="htag">🔬 Fisiopatologia SRAA</span>
+    <span class="htag">🤝 Abordagem Empática</span>
+    <span class="htag">🫀 IC Subclínica</span>
+  </div>
+</div>
+
+<!-- ═══════════ TAB BAR ═══════════ -->
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('epidemia', this)">📈 Epidemia</button>
+  <button class="tab-btn" onclick="showTab('fisiopatologia', this)">🔬 Fisiopatologia</button>
+  <button class="tab-btn" onclick="showTab('diagnostico', this)">🩺 Diagnóstico</button>
+  <button class="tab-btn" onclick="showTab('tratamento', this)">💊 Tratamento</button>
+  <button class="tab-btn" onclick="showTab('abordagem', this)">🤝 Abordagem</button>
+  <button class="tab-btn" onclick="showTab('protocolo', this)">📋 Protocolo</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAINEL 1 — EPIDEMIA
+══════════════════════════════════════════ -->
+<div id="epidemia" class="tab-content active">
+
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--red)">📈</div>
+    <div><h2>A Epidemia Silenciosa</h2><p>O que os dados nos revelam sobre o uso de esteroides anabolizantes</p></div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-box danger">
+      <div class="stat-lbl">Prevalência Global</div>
+      <div class="stat-num">6,4%</div>
+      <div class="stat-desc">da população masculina declara uso de esteroides anabolizantes</div>
+    </div>
+    <div class="stat-box warning">
+      <div class="stat-lbl">Não são atletas</div>
+      <div class="stat-num">80%</div>
+      <div class="stat-desc">dos usuários são praticantes recreativos, não competidores</div>
+    </div>
+    <div class="stat-box info">
+      <div class="stat-lbl">Nova Iguaçu · 1 mês</div>
+      <div class="stat-num">2.700</div>
+      <div class="stat-desc">frascos de testosterona vendidos em uma única farmácia próxima a academias</div>
+    </div>
+    <div class="stat-box purple">
+      <div class="stat-lbl">Aumento de preço</div>
+      <div class="stat-num">10×</div>
+      <div class="stat-desc">Durateston: de ~R$ 20 (antes de 2019) para ~R$ 200 atualmente</div>
+    </div>
+    <div class="stat-box danger">
+      <div class="stat-lbl">Sem avaliação prévia</div>
+      <div class="stat-num">≈ 90%</div>
+      <div class="stat-desc">iniciam o uso sem ECG, sem ecocardiograma, sem avaliação médica</div>
+    </div>
+    <div class="stat-box success">
+      <div class="stat-lbl">Mulheres 45–64 anos</div>
+      <div class="stat-num">+90k</div>
+      <div class="stat-desc">novas prescrições para mulheres entre 2021 e 2025 (uso off-label crescente)</div>
+    </div>
+  </div>
+
+  <div class="alert red">
+    <div class="alert-icon">💀</div>
+    <div class="alert-body">
+      <strong>Caso-sentinela: Jovem de 22 anos — Morte Súbita</strong>
+      <span>Laudo apontou cardiomiopatia hipertrófica. Contexto de uso de esteroides altamente suspeito. Ilustra a urgência: pacientes jovens e musculosos demoram muito a apresentar sintomas — e quando os apresentam, atribuem ao próprio tamanho corporal.</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head purple"><h3>🎯 Substâncias Mais Usadas</h3></div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li><div class="item-dot dot-red">1</div><div><strong>Durateston (Testosterona)</strong> — o mais comum, injetável, "suco verdadeiro"</div></li>
+          <li><div class="item-dot dot-red">2</div><div><strong>Deposteron</strong> — testosterona cipionato, injetável de uso amplo</div></li>
+          <li><div class="item-dot dot-red">3</div><div><strong>Deca Durabolin</strong> — decanoato de nandrolona, popular para "ganho seco"</div></li>
+          <li><div class="item-dot dot-red">4</div><div><strong>Trembolona</strong> — não aprovada para humanos, amplamente divulgada nas redes</div></li>
+          <li><div class="item-dot dot-red">5</div><div><strong>Oxandrolona</strong> — popular entre mulheres ("não é hormônio" — mito perigoso)</div></li>
+          <li><div class="item-dot dot-red">6</div><div><strong>Gestrinona / "Chip da Beleza"</strong> — proibida, ainda usada regularmente</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head blue"><h3>🏛️ Evidência Científica Central</h3></div>
+      <div class="card-body">
+        <div class="highlight blue">
+          <h4>Estudo Dinamarquês — Circulation (11 anos · n=1.189)</h4>
+          <p>Alta qualidade metodológica: país com antidoping obrigatório para toda a população. Todos os desfechos com p &lt; 0,001.</p>
+        </div>
+        <table class="gen-table" style="margin-top:12px">
+          <thead><tr><th>Desfecho</th><th>Risco Relativo</th></tr></thead>
+          <tbody>
+            <tr><td>Cardiomiopatia</td><td><span class="badge-pill pill-red"><strong>9× maior</strong></span></td></tr>
+            <tr><td>Insuficiência Cardíaca</td><td><span class="badge-pill pill-red"><strong>3× maior</strong></span></td></tr>
+            <tr><td>Infarto do Miocárdio</td><td><span class="badge-pill pill-red"><strong>3× maior</strong></span></td></tr>
+            <tr><td>Tromboembolismo Venoso</td><td><span class="badge-pill pill-gold">Aumentado</span></td></tr>
+            <tr><td>Fibrilação Atrial</td><td><span class="badge-pill pill-gold">Aumentada</span></td></tr>
+            <tr><td>Vasospasmo</td><td><span class="badge-pill pill-gold">Aumentado</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head gold"><h3>🚬 Analogia com o Tabagismo — O Que Isso Nos Ensina</h3></div>
+    <div class="card-body">
+      <p>Décadas atrás, fumar era absolutamente normalizado — em consultórios, carros, banheiros. Demorou muito até que leis de restrição fossem implementadas. <strong>O uso de esteroides ocupa hoje esse lugar de normalização social.</strong></p>
+      <p>A diferença crítica: esses pacientes demoram muito mais a apresentar sintomas, pois a hipertrofia muscular mascara dispneia e palpitação. O próprio paciente justifica o cansaço pelo seu "tamanho" — e os pares na academia reforçam essa narrativa.</p>
+      <div class="alert gold">
+        <div class="alert-icon">🎯</div>
+        <div class="alert-body">
+          <strong>O cardiologista será o ponto focal</strong>
+          <span>Esses pacientes buscam primeiro instrutores, nutrólogos e "médicos da longevidade". Chegam ao cardiologista pelo plano, quando os problemas já se manifestam. <strong>Precisamos estar preparados para acolhê-los.</strong></span>
+        </div>
+      </div>
+      <p style="margin-top:10px">O Estudo <strong>Traverse</strong> é frequentemente mal-usado: foi conduzido com <em>testosterona em gel</em> e em <em>pacientes acima de 60 anos</em> — mas é invocado para justificar uso de testosterona injetável em homens jovens. Extrapolação inadequada.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAINEL 2 — FISIOPATOLOGIA
+══════════════════════════════════════════ -->
+<div id="fisiopatologia" class="tab-content">
+
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--purple)">🔬</div>
+    <div><h2>Fisiopatologia</h2><p>Como os esteroides lesionam o coração — três eixos principais</p></div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="card-head red"><h3>⚙️ Eixo 1 — Ativação Neurohormonal</h3></div>
+      <div class="card-body">
+        <div class="highlight red">
+          <h4>Ativação intensa do SRAA</h4>
+          <p>Retenção de sódio e água → sobrecarga pressórica crônica.</p>
+        </div>
+        <ul class="item-list" style="margin-top:10px">
+          <li><div class="item-dot dot-red">!</div><div>FC em repouso de <strong>98–100 bpm</strong>, mesmo em indivíduos treinados</div></li>
+          <li><div class="item-dot dot-red">!</div><div>Paradoxo: treino aeróbico deveria promover bradicardia — aqui há <strong>hiperativação adrenérgica</strong> persistente</div></li>
+          <li><div class="item-dot dot-red">!</div><div>Sobrecarga pressórica crônica → hipertrofia ventricular progressiva</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head purple"><h3>🧬 Eixo 2 — Remodelamento Estrutural</h3></div>
+      <div class="card-body">
+        <div class="highlight purple">
+          <h4>TGF-β → Fibrose Miocárdica</h4>
+          <p>Andrógenos estimulam TGF-β → deposição de colágeno tipo 1 e 3.</p>
+        </div>
+        <ul class="item-list" style="margin-top:10px">
+          <li><div class="item-dot dot-purple">1</div><div>Hipertrofia inicialmente <strong>concêntrica</strong></div></li>
+          <li><div class="item-dot dot-purple">2</div><div>Evolui para <strong>hipertrofia excêntrica</strong> com aumento de câmaras</div></li>
+          <li><div class="item-dot dot-purple">3</div><div>Fibrose miocárdica → <strong>redução precoce do Strain Global Longitudinal</strong></div></li>
+          <li><div class="item-dot dot-purple">4</div><div>FE permanece preservada por anos — <strong>"mentindo" ao clínico</strong></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head blue"><h3>🩸 Eixo 3 — Disfunção Endotelial</h3></div>
+      <div class="card-body">
+        <div class="highlight blue">
+          <h4>Lesão vascular sistêmica</h4>
+          <p>Comprometimento da função endotelial detectável pela VOP.</p>
+        </div>
+        <ul class="item-list" style="margin-top:10px">
+          <li><div class="item-dot dot-blue">▸</div><div>Hiperplasia endotelial progressiva</div></li>
+          <li><div class="item-dot dot-blue">▸</div><div>Aumento da rigidez arterial e da PA central</div></li>
+          <li><div class="item-dot dot-blue">▸</div><div><strong>VOP &gt; 10 m/s</strong> = lesão de órgão-alvo estabelecida</div></li>
+          <li><div class="item-dot dot-blue">▸</div><div>Risco aumentado de tromboembolismo e vasospasmo</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:var(--navy)"><h3>📉 Progressão da Doença — A Janela Terapêutica</h3></div>
+    <div class="card-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num" style="background:#1E8449">1</div>
+          <div class="step-body">
+            <h4>Fase 1 — Disfunção Subclínica (JANELA DE OURO)</h4>
+            <p>GLS entre <strong>-14% e -18%</strong>. FE preservada (&gt;55%). Paciente assintomático. Eco convencional NORMAL — portanto, <strong>eco convencional não detecta</strong>. Esta é a fase em que devemos intervir.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#D4AC0D">2</div>
+          <div class="step-body">
+            <h4>Fase 2 — Sintomas Iniciais</h4>
+            <p>Dispneia aos esforços. NT-proBNP e BNP em elevação. FE levemente reduzida. GLS mais comprometido. <strong>Doença já instalada.</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#CA6F1E">3</div>
+          <div class="step-body">
+            <h4>Fase 3 — Doença Avançada</h4>
+            <p>GLS &lt; -15% + FE comprometida + HDL &lt; 25 + hematócrito &gt; 50 + NT-proBNP elevado + ECG alterado → Manejo como <strong>IC com FE reduzida estabelecida.</strong></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num" style="background:#C0392B">4</div>
+          <div class="step-body">
+            <h4>Fase 4 — IC Avançada</h4>
+            <p><em>"A bomba de testosterona foi trocada pela bomba de dobutamina."</em> Alto custo hospitalar, complexidade extrema, em pacientes jovens que poderiam ter sido tratados na Fase 1.</p>
+          </div>
+        </div>
+      </div>
+      <div class="alert green" style="margin-top:16px">
+        <div class="alert-icon">🎯</div>
+        <div class="alert-body">
+          <strong>Analogia com a Cardio-Oncologia</strong>
+          <span>Esse campo segue o caminho da cardio-oncologia (surgida há ~8 anos). Sem estudos randomizados — mas as evidências observacionais já são suficientemente robustas para orientar a prática clínica.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head red"><h3>🚨 Marcadores de Doença Avançada</h3></div>
+    <div class="card-body">
+      <div class="grid2">
+        <ul class="item-list">
+          <li><div class="item-dot dot-red">⚠</div><div><strong>HDL &lt; 25</strong> — dislipidemia grave</div></li>
+          <li><div class="item-dot dot-red">⚠</div><div><strong>Hematócrito &gt; 50%</strong> — eritrocitose</div></li>
+          <li><div class="item-dot dot-red">⚠</div><div><strong>Strain Global Longitudinal &lt; -15%</strong></div></li>
+        </ul>
+        <ul class="item-list">
+          <li><div class="item-dot dot-red">⚠</div><div><strong>NT-proBNP / BNP elevados</strong></div></li>
+          <li><div class="item-dot dot-red">⚠</div><div><strong>ECG alterado</strong> (HVE, alterações de repolarização)</div></li>
+          <li><div class="item-dot dot-red">⚠</div><div><strong>VOP &gt; 10 m/s</strong> — lesão vascular estabelecida</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAINEL 3 — DIAGNÓSTICO
+══════════════════════════════════════════ -->
+<div id="diagnostico" class="tab-content">
+
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--blue)">🩺</div>
+    <div><h2>Diagnóstico</h2><p>Ferramentas, valores de referência e armadilhas diagnósticas</p></div>
+  </div>
+
+  <div class="alert gold">
+    <div class="alert-icon">⚠️</div>
+    <div class="alert-body">
+      <strong>Armadilha principal: O ecocardiograma convencional vai mentir</strong>
+      <span>Por anos, a Fração de Ejeção permanece acima de 55%, dando falsa segurança. O <strong>Strain Global Longitudinal (EcoStrain)</strong> é o exame que detecta a disfunção subclínica antes de qualquer queda na FE.</span>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head blue"><h3>📊 Strain Global Longitudinal (GLS)</h3></div>
+      <div class="card-body">
+        <div class="highlight blue">
+          <h4>Ferramenta-chave para detecção precoce</h4>
+          <p>Detecta fibrose miocárdica subclínica antes da queda da FE. Equipamento: GE R$ 150k–180k; Philips R$ 180k. Custo por exame: ~R$ 550.</p>
+        </div>
+        <table class="gen-table" style="margin-top:14px">
+          <thead><tr><th>GLS (Valor)</th><th>Interpretação</th><th>Conduta</th></tr></thead>
+          <tbody>
+            <tr><td><strong>&gt; -20%</strong></td><td><span class="badge-pill pill-green">Normal</span></td><td>Manter vigilância</td></tr>
+            <tr><td><strong>-18% a -20%</strong></td><td><span class="badge-pill pill-gold">Limite</span></td><td>Intensificar monitoramento</td></tr>
+            <tr><td><strong>-14% a -18%</strong></td><td><span class="badge-pill pill-red">Disfunção leve</span></td><td>Iniciar tratamento</td></tr>
+            <tr><td><strong>&lt; -14%</strong></td><td><span class="badge-pill pill-red">Grave</span></td><td>IC instalada</td></tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px; font-size:12px; color:var(--muted)">💡 Estratégia de adesão: <em>"O exame é para confirmar que você está saudável. Se vier normal, comemoramos juntos."</em></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head purple"><h3>🌊 Velocidade de Onda de Pulso (VOP)</h3></div>
+      <div class="card-body">
+        <div class="highlight purple">
+          <h4>Marcador de lesão vascular e rigidez arterial</h4>
+          <p>Equipamento (Acutinal): ~R$ 12.000–13.000. Mais acessível que o EcoStrain. Literatura confirma aumento da VOP em usuários de esteroides.</p>
+        </div>
+        <ul class="item-list" style="margin-top:14px">
+          <li><div class="item-dot dot-purple">✓</div><div><strong>VOP &lt; 10 m/s</strong> — sem lesão vascular estabelecida</div></li>
+          <li><div class="item-dot dot-red">🔴</div><div><strong>VOP &gt; 10 m/s</strong> — lesão de órgão-alvo <strong>estabelecida</strong></div></li>
+          <li><div class="item-dot dot-purple">▸</div><div>Reflete PA central aumentada, independente da PA braquial</div></li>
+          <li><div class="item-dot dot-purple">▸</div><div>Solicitar rotineiramente em todos os usuários de esteroides</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head gold"><h3>🎭 Diagnóstico de Hipogonadismo — Protocolo Correto vs. Manipulação</h3></div>
+    <div class="card-body">
+      <div class="vs-grid">
+        <div class="vs-col left">
+          <div class="vs-head" style="color:#C0392B">❌ Prática Inadequada</div>
+          <div class="vs-sub">Prescrição sem critério diagnóstico</div>
+          <div class="vs-item">Coleta fora do horário ideal</div>
+          <div class="vs-item">Diagnóstico baseado em sintoma subjetivo (cansaço, libido)</div>
+          <div class="vs-item">Sem investigação do eixo HPG completo</div>
+          <div class="vs-item">Estudo Traverse invocado para jovens com injetável</div>
+          <div class="vs-item">Uma única amostra, sem confirmação</div>
+        </div>
+        <div class="vs-divider">PROTOCOLO</div>
+        <div class="vs-col right">
+          <div class="vs-head" style="color:#1E8449">✅ Protocolo Correto</div>
+          <div class="vs-sub">Diagnóstico baseado em evidências</div>
+          <div class="vs-item">Coleta entre <strong>7h e 10h</strong>, sem treino recente</div>
+          <div class="vs-item">Hipogonadismo: testosterona <strong>&lt; 264 ng/dL</strong></div>
+          <div class="vs-item">Valores <strong>&gt; 350 ng/dL</strong> praticamente excluem diagnóstico</div>
+          <div class="vs-item">Confirmar em <strong>2ª amostra, 1 mês depois</strong></div>
+          <div class="vs-item">Investigar: SHBG, T livre, LH, FSH, prolactina, TSH</div>
+        </div>
+      </div>
+      <div class="alert red" style="margin-top:14px">
+        <div class="alert-icon">📊</div>
+        <div class="alert-body">
+          <strong>80% dos usuários de testosterona injetável não possuem diagnóstico formal de hipogonadismo</strong>
+          <span>O diagnóstico é frequentemente construído com base em sintomas vagos e amostras únicas fora do horário correto.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:var(--navy)"><h3>🩺 Anamnese — Como Perguntar Sem Afastar o Paciente</h3></div>
+    <div class="card-body">
+      <div class="alert purple">
+        <div class="alert-icon">💬</div>
+        <div class="alert-body">
+          <strong>Nunca pergunte: "Você usa esteroides anabolizantes?"</strong>
+          <span>O paciente não se reconhece nesse termo. Ele usa "hormônio bioidêntico", "faz reposição", "suplementa". A resposta será sempre "não".</span>
+        </div>
+      </div>
+      <div class="grid2" style="margin-top:16px">
+        <div class="highlight green">
+          <h4>✅ Perguntas Eficazes</h4>
+          <p>"<em>Você faz alguma reposição?</em>"<br>"<em>Você suplementa de algum jeito?</em>"<br>"<em>Você toma algum hormônio?</em>"<br>Extrair progressivamente, à medida que o vínculo se consolida.</p>
+        </div>
+        <div class="highlight blue">
+          <h4>📏 Atenção ao Exame Físico</h4>
+          <p><strong>Braçadeira de obeso em ambos os braços</strong> — a padrão não adapta ao diâmetro do braço musculoso. Método oscilométrico bilateral para aferição correta da PA. <strong>FC &gt; 98 bpm em repouso</strong> em indivíduo treinado = sinal de alerta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAINEL 4 — TRATAMENTO
+══════════════════════════════════════════ -->
+<div id="tratamento" class="tab-content">
+
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--green)">💊</div>
+    <div><h2>Tratamento</h2><p>Benazepril + Nebivolol — estratégia do remodelamento reverso</p></div>
+  </div>
+
+  <div class="alert red">
+    <div class="alert-icon">🚫</div>
+    <div class="alert-body">
+      <strong>NUNCA suspender os esteroides abruptamente</strong>
+      <span>A parada súbita provoca disfunção do eixo hipotálamo-hipófise-gonadal. O primeiro sintoma no homem é disfunção erétil — e o paciente abandona definitivamente o médico que "tirou sua potência". A janela terapêutica se fecha.</span>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="drug-card">
+      <div class="drug-head" style="background:linear-gradient(135deg,#1A5276,#2471A3)">
+        <div class="drug-icon">💊</div>
+        <div class="drug-name">
+          <h3>Benazepril</h3>
+          <p>IECA · Bloqueador do SRAA · Antifibrótico</p>
+        </div>
+      </div>
+      <div class="drug-body">
+        <div class="drug-item"><span class="drug-label">Dose inicial</span><span class="drug-val"><strong>5–10 mg/dia</strong> (tomada única diária)</span></div>
+        <div class="drug-item"><span class="drug-label">Dose máxima</span><span class="drug-val"><strong>20 mg/dia</strong> — associar Press Plus nessa dose</span></div>
+        <div class="drug-item"><span class="drug-label">Meia-vida</span><span class="drug-val"><strong>11–12 horas</strong> — 1 tomada/dia facilita adesão</span></div>
+        <div class="drug-item"><span class="drug-label">Mecanismo</span><span class="drug-val">Bloqueia SRAA → ↓ angiotensina-2 → efeito antifibrótico (↓ colágeno tipo 1 e 3)</span></div>
+        <div class="drug-item"><span class="drug-label">Vantagem</span><span class="drug-val">Alta penetração tecidual → maior potência de inibição da ECA tissular. Proteção renal adicional.</span></div>
+        <div class="highlight blue" style="margin-top:12px">
+          <h4>Por que Benazepril?</h4>
+          <p>Considerado o IECA com maior potência de inibição da ECA nos tecidos. Efeito de classe — qualquer IECA atua na mesma via. O antifibrótico é o diferencial.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="drug-card">
+      <div class="drug-head" style="background:linear-gradient(135deg,#1E8449,#239B56)">
+        <div class="drug-icon">💚</div>
+        <div class="drug-name">
+          <h3>Nebivolol</h3>
+          <p>BB β1-seletivo · Liberador de NO · Neutro Hormonal</p>
+        </div>
+      </div>
+      <div class="drug-body">
+        <div class="drug-item"><span class="drug-label">Dose inicial</span><span class="drug-val"><strong>2,5 mg (meio comprimido)</strong> uma vez ao dia</span></div>
+        <div class="drug-item"><span class="drug-label">Titulação</span><span class="drug-val">Progressiva conforme tolerância e sintomas</span></div>
+        <div class="drug-item"><span class="drug-label">Diferencial</span><span class="drug-val"><strong>Único BB com liberação de NO via agonismo β3</strong> → vasodilatação adicional + ↓ PA central</span></div>
+        <div class="drug-item"><span class="drug-label">Hormonal</span><span class="drug-val"><strong>Hormonalmente neutro</strong> — não interfere no eixo hormonal. Fundamental nesse contexto.</span></div>
+        <div class="drug-item"><span class="drug-label">Efeitos</span><span class="drug-val">↓ FC, ↓ ativação adrenérgica, ↓ PA central, ↓ hiperplasia endotelial</span></div>
+        <div class="highlight green" style="margin-top:12px">
+          <h4>Por que Nebivolol e não Carvedilol?</h4>
+          <p>Neutralidade hormonal + vasodilatação via NO (β3). Carvedilol age em β1, β2 e α1 — pode interferir no eixo hormonal. Metoprolol não tem ação vasodilatadora via NO.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <div class="card-head green"><h3>🎯 Metas Terapêuticas</h3></div>
+    <div class="card-body">
+      <div class="qr-grid">
+        <div class="qr-box b">
+          <div class="qr-val">≤ 130/80</div>
+          <h4>Meta de PA</h4>
+          <div class="qr-desc">mmHg — avaliar com braçadeira de obeso bilateral ou MAPA</div>
+        </div>
+        <div class="qr-box g">
+          <div class="qr-val">&gt; −20%</div>
+          <h4>Meta de GLS</h4>
+          <div class="qr-desc">Remodelamento reverso confirmado — redução da fibrose miocárdica</div>
+        </div>
+        <div class="qr-box a">
+          <div class="qr-val">3–4 m</div>
+          <h4>Reavaliação EcoStrain</h4>
+          <div class="qr-desc">Repetir após 3–4 meses do início do tratamento</div>
+        </div>
+        <div class="qr-box r">
+          <div class="qr-val">↓ 50%</div>
+          <h4>Desmame Hormonal</h4>
+          <div class="qr-desc">Redução inicial dos esteroides — gradual, nunca abrupta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head orange"><h3>📋 Protocolo de Desmame Hormonal Gradual</h3></div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--blue)">1</div>
+          <h4>Redução inicial de 50% da dose</h4>
+          <p>Decisão compartilhada com o paciente — nunca imposta. Construir junto. Manter por <strong>1 semana</strong>.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--gold)">2</div>
+          <h4>Espaçamento progressivo das aplicações</h4>
+          <p>Passar para intervalos de <strong>15 dias</strong>, depois <strong>21 dias</strong>. Avaliação contínua do eixo hormonal.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--orange)">3</div>
+          <h4>Suporte ao eixo HPG</h4>
+          <p>Em alguns casos, uso de <strong>clomifeno</strong> para auxiliar na recuperação do eixo hipotálamo-hipófise-gonadal.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--green)">4</div>
+          <h4>Condução conjunta com Endocrinologista</h4>
+          <p><strong>Endocrinologista de confiança</strong> para avaliação do eixo e discussão dos casos. Comunicação próxima e regular.</p>
+        </div>
+      </div>
+      <div class="alert gold" style="margin-top:16px">
+        <div class="alert-icon">📝</div>
+        <div class="alert-body">
+          <strong>Carta ao Médico Prescritor Original</strong>
+          <span>Documentar as alterações cardiovasculares encontradas e questionar se havia indicação e avaliação prévia. Dupla função: <strong>respaldo legal no prontuário</strong> e provocar reflexão no paciente ao ler a carta.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head purple"><h3>➕ Quando Associar iSGLT2</h3></div>
+    <div class="card-body">
+      <p>Se após <strong>3–4 meses com Benazepril + Nebivolol</strong> não houver melhora do GLS, associar:</p>
+      <div class="grid2" style="margin-top:14px">
+        <div class="highlight blue">
+          <h4>💊 Dapagliflozina</h4>
+          <p>Extrapolação do efeito de classe na IC com FE reduzida. Indicar quando strain não melhora após tratamento inicial.</p>
+        </div>
+        <div class="highlight green">
+          <h4>💊 Empagliflozina</h4>
+          <p>Alternativa à dapagliflozina com mesmo racional fisiopatológico. Efeito de classe dos iSGLT2 na proteção miocárdica.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAINEL 5 — ABORDAGEM
+══════════════════════════════════════════ -->
+<div id="abordagem" class="tab-content">
+
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--orange)">🤝</div>
+    <div><h2>Abordagem Clínica</h2><p>Do julgamento ao acolhimento — a evolução necessária</p></div>
+  </div>
+
+  <div class="vs-grid" style="border-radius:14px; overflow:hidden; box-shadow:0 2px 12px rgba(26,43,60,0.08); margin-bottom:20px">
+    <div class="vs-col left">
+      <div class="vs-head" style="color:#C0392B">❌ Antes (afasta o paciente)</div>
+      <div class="vs-sub">"Antes eu chegava a dizer..." — Dr. Jorge</div>
+      <div class="vs-item">"Você está destruindo o seu coração"</div>
+      <div class="vs-item">"Isso é ilegal e irresponsável"</div>
+      <div class="vs-item">"Não posso te tratar"</div>
+      <div class="vs-item">Resultado: paciente não voltou, janela terapêutica perdida</div>
+    </div>
+    <div class="vs-divider">MUDANÇA</div>
+    <div class="vs-col right">
+      <div class="vs-head" style="color:#1E8449">✅ Agora (retém o paciente)</div>
+      <div class="vs-sub">Acolher, conscientizar e tratar simultaneamente</div>
+      <div class="vs-item">Perguntas indiretas na anamnese</div>
+      <div class="vs-item">Construir vínculo antes de criticar</div>
+      <div class="vs-item">Fornecer WhatsApp diretamente na consulta</div>
+      <div class="vs-item">Resultado: paciente tratável e acompanhável</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head gold"><h3>🧠 Barreiras Reais que o Paciente Apresenta</h3></div>
+    <div class="card-body">
+      <ul class="item-list">
+        <li><div class="item-dot dot-orange">1</div><div><strong>O "encantamento" dos esteroides é real:</strong> mais energia, libido, disposição, confiança. "Isso é vida pra mim." O paciente não consegue imaginar abrir mão disso.</div></li>
+        <li><div class="item-dot dot-orange">2</div><div><strong>Negação dos sintomas:</strong> "A taquicardia é nervosismo." "A dispneia é porque sou muito grande." Os pares na academia reforçam essa narrativa.</div></li>
+        <li><div class="item-dot dot-orange">3</div><div><strong>Negação dos exames:</strong> Quando o GLS vem alterado, o paciente questiona a calibração do aparelho ou a competência do examinador.</div></li>
+        <li><div class="item-dot dot-orange">4</div><div><strong>FE preservada = "estou saudável":</strong> O paciente interpreta FE normal como ausência de doença — sem entender que o GLS já está comprometido.</div></li>
+        <li><div class="item-dot dot-orange">5</div><div><strong>Custo do acompanhamento:</strong> EcoStrain ~R$ 550 a cada 3–4 meses. Estratégia: <em>"É para confirmar que você está saudável. Se vier normal, comemoramos."</em></div></li>
+        <li><div class="item-dot dot-orange">6</div><div><strong>Quadros psiquiátricos associados:</strong> Irritabilidade e labilidade de humor. O paciente não conecta esses sintomas ao hormônio.</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:var(--navy)"><h3>🏆 Estratégias de Retenção do Paciente</h3></div>
+    <div class="card-body">
+      <div class="grid2">
+        <div>
+          <div class="highlight blue">
+            <h4>📱 WhatsApp Direto</h4>
+            <p>Fornecer contato pessoal na consulta. Única forma de competir com clínicas de longevidade que têm suporte ativo. Sem isso, o paciente volta para o circuito paralelo.</p>
+          </div>
+          <div class="highlight gold" style="margin-top:12px">
+            <h4>📄 Documentação Rigorosa</h4>
+            <p>Registrar no prontuário: histórico de uso, orientações fornecidas, alterações de ECG/eco. A carta ao prescritor original: proteção legal + reflexão para o paciente.</p>
+          </div>
+        </div>
+        <div>
+          <div class="highlight green">
+            <h4>🤝 Decisão Compartilhada</h4>
+            <p>Nunca impor a suspensão. Construir juntos a redução gradual. Mostrar os dados de forma empática: <em>"Veja o que está acontecendo — e o que podemos fazer juntos."</em></p>
+          </div>
+          <div class="highlight purple" style="margin-top:12px">
+            <h4>🌐 Posicionamento nas Redes</h4>
+            <p>Eventos trágicos (morte do jovem de 22 anos) geram demanda imediata por informação. O cardiologista precisa ocupar esse espaço com conteúdo baseado em evidências.</p>
+          </div>
+        </div>
+      </div>
+      <div class="alert purple" style="margin-top:16px">
+        <div class="alert-icon">🏥</div>
+        <div class="alert-body">
+          <strong>O cardiologista não enfrenta isso sozinho</strong>
+          <span>Construir rede interdisciplinar: <strong>endocrinologista</strong> para o eixo hormonal, <strong>psiquiatra</strong> para quadros secundários, e, nos casos avançados, suporte hospitalar.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     PAINEL 6 — PROTOCOLO
+══════════════════════════════════════════ -->
+<div id="protocolo" class="tab-content">
+
+  <div class="sec-title">
+    <div class="sec-num" style="background:var(--navy)">📋</div>
+    <div><h2>Protocolo de Monitoramento</h2><p>Linha do tempo de consultas e exames — resumo executivo</p></div>
+  </div>
+
+  <div class="qr-grid">
+    <div class="qr-box r">
+      <h4>⚠️ Indicadores de Alarme</h4>
+      <div class="qr-val" style="font-size:16px">HDL &lt; 25</div>
+      <div class="qr-desc">Ht &gt; 50% | GLS &lt; -15% | BNP ↑ | ECG alterado | VOP &gt; 10</div>
+    </div>
+    <div class="qr-box b">
+      <h4>🎯 Meta de PA</h4>
+      <div class="qr-val">&lt; 130/80</div>
+      <div class="qr-desc">mmHg — avaliar com MAPA ou braçadeira bilateral para obesos</div>
+    </div>
+    <div class="qr-box g">
+      <h4>📊 Meta de GLS</h4>
+      <div class="qr-val">&gt; −20%</div>
+      <div class="qr-desc">Remodelamento reverso confirmado</div>
+    </div>
+    <div class="qr-box a">
+      <h4>🔬 Hipogonadismo</h4>
+      <div class="qr-val">&lt; 264</div>
+      <div class="qr-desc">ng/dL — testosterona entre 7–10h. Confirmar em 2ª amostra após 1 mês.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head blue"><h3>📅 Linha do Tempo de Acompanhamento</h3></div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--red)">0</div>
+          <h4>1ª Consulta — Basal</h4>
+          <ul>
+            <li>EcoStrain basal (GLS)</li>
+            <li>BNP / NT-proBNP basal</li>
+            <li>Função renal + eletrólitos</li>
+            <li>ECG de 12 derivações</li>
+            <li>VOP (Velocidade de Onda de Pulso)</li>
+            <li>PA bilateral com braçadeira de obesos</li>
+            <li><strong>Iniciar Benazepril 5–10 mg/dia + Nebivolol 2,5 mg/dia</strong> se PA elevada e/ou taquicardia</li>
+            <li>Iniciar desmame hormonal gradual (↓ 50% da dose)</li>
+            <li>Fornecer WhatsApp | Redigir carta ao prescritor | Documentar prontuário</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--gold)">1</div>
+          <h4>4 Semanas — Ajuste de PA</h4>
+          <ul>
+            <li>Verificar atingimento da meta (&lt; 130/80 mmHg)</li>
+            <li>Avaliar tolerância ao Nebivolol (ajustar dose se necessário)</li>
+            <li>Avaliar adesão ao desmame hormonal</li>
+            <li>Checar função renal após início do IECA</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--blue)">2</div>
+          <h4>3–4 Meses — Reavaliação de Strain</h4>
+          <ul>
+            <li><strong>Repetir EcoStrain</strong> — avaliação de resposta terapêutica</li>
+            <li>BNP de controle</li>
+            <li>Função renal + eletrólitos</li>
+            <li>Se GLS não melhorou → associar iSGLT2 (dapagliflozina ou empagliflozina)</li>
+            <li>Avaliação do eixo hormonal com endocrinologista</li>
+          </ul>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="background:var(--green)">3</div>
+          <h4>12 Meses — Avaliação Prognóstica Completa</h4>
+          <ul>
+            <li>EcoStrain completo</li>
+            <li>BNP e NT-proBNP</li>
+            <li>Reavaliação do eixo hormonal</li>
+            <li>VOP de controle</li>
+            <li>Decisão sobre continuidade do desmame</li>
+            <li>Estratificação de risco a longo prazo</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head red"><h3>🚨 Quando Manejar como IC Estabelecida</h3></div>
+      <div class="card-body">
+        <p style="font-size:13px; margin-bottom:12px">Presença de <strong>3 ou mais</strong> dos seguintes:</p>
+        <ul class="item-list">
+          <li><div class="item-dot dot-red">✗</div><div>GLS &lt; -15%</div></li>
+          <li><div class="item-dot dot-red">✗</div><div>FE comprometida (mesmo levemente)</div></li>
+          <li><div class="item-dot dot-red">✗</div><div>HDL &lt; 25</div></li>
+          <li><div class="item-dot dot-red">✗</div><div>Hematócrito &gt; 50%</div></li>
+          <li><div class="item-dot dot-red">✗</div><div>NT-proBNP elevado</div></li>
+          <li><div class="item-dot dot-red">✗</div><div>ECG alterado</div></li>
+        </ul>
+        <div class="alert red" style="margin-top:12px; font-size:12px">
+          <div class="alert-icon">💊</div>
+          <div class="alert-body"><strong>Arsenal completo da ICFEr + iSGLT2 associado</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head green"><h3>✅ Checklist da 1ª Consulta</h3></div>
+      <div class="card-body">
+        <ul class="item-list">
+          <li><div class="item-dot dot-green">✓</div><div>Anamnese indireta sobre uso de esteroides</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>PA bilateral com braçadeira de obesos</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>ECG de 12 derivações</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>EcoStrain basal (GLS)</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>BNP / NT-proBNP</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Função renal + eletrólitos</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>VOP se disponível</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Iniciar Benazepril + Nebivolol (se indicado)</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Desmame gradual (↓ 50% da dose)</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Encaminhar ao endocrinologista</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Fornecer WhatsApp pessoal</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Carta ao médico prescritor original</div></li>
+          <li><div class="item-dot dot-green">✓</div><div>Documentar tudo no prontuário</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head" style="background:var(--navy)"><h3>🧬 Por Que Essa Dupla Funciona — Racional Fisiopatológico</h3></div>
+    <div class="card-body">
+      <div class="grid2">
+        <div class="alert blue">
+          <div class="alert-icon">🧬</div>
+          <div class="alert-body">
+            <strong>Benazepril ataca a fibrose</strong>
+            <span>SRAA → Angiotensina-2 → TGF-β → Colágeno tipo 1 e 3 → Fibrose. O IECA bloqueia na origem. Resultado: reversão da fibrose e remodelamento reverso.</span>
+          </div>
+        </div>
+        <div class="alert green">
+          <div class="alert-icon">💚</div>
+          <div class="alert-body">
+            <strong>Nebivolol ataca a hiperativação adrenérgica</strong>
+            <span>β1-seletivo + NO via β3 → ↓ FC, ↓ PA central, ↓ resistência periférica, ↓ hiperplasia endotelial. Sem interferir no eixo hormonal.</span>
+          </div>
+        </div>
+      </div>
+      <div class="highlight gold" style="margin-top:16px">
+        <h4>🎯 O Objetivo Final: Remodelamento Reverso</h4>
+        <p>Benazepril + Nebivolol, iniciados na Fase 1 (GLS alterado, FE preservada), têm o objetivo de reverter a hipertrofia excêntrica, reduzir a fibrose e normalizar o GLS — antes que a FE caia. Essa é a janela que precisamos capturar.<br><br><em>"A bomba de testosterona não pode ser trocada pela bomba de dobutamina."</em></p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <strong>IPEDC</strong> — Instituto de Prevenção e Ensino em Doenças Crônicas &nbsp;|&nbsp;
+  <strong>Dr. Jorge Ferreira</strong> · Cardiologista &nbsp;|&nbsp;
+  Evento Biolab · Petrópolis · 2025 &nbsp;|&nbsp;
+  Material de uso educacional interno
+</footer>
+
+<script>
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.tab-bar').offsetTop - 10, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
